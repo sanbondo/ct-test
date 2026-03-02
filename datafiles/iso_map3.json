@@ -1,0 +1,832 @@
+{
+  "footW": 48,
+  "footH": 24,
+  "mapWidth": 15,
+  "mapHeight": 13,
+  "tiles": [
+    {
+      "id": 0,
+      "src": "/static/tiles/tile00.png"
+    },
+    {
+      "id": 1,
+      "src": "/static/tiles/tile01.png"
+    },
+    {
+      "id": 2,
+      "src": "/static/tiles/tile02.png"
+    },
+    {
+      "id": 3,
+      "src": "/static/tiles/tile03.png"
+    }
+  ],
+  "map": [
+    [
+      {
+        "tileId": 0,
+        "height": 13
+      },
+      {
+        "tileId": 0,
+        "height": 12
+      },
+      {
+        "tileId": 0,
+        "height": 11
+      },
+      {
+        "tileId": 1,
+        "height": 10
+      },
+      {
+        "tileId": 1,
+        "height": 9
+      },
+      {
+        "tileId": 1,
+        "height": 8
+      },
+      {
+        "tileId": 1,
+        "height": 8
+      },
+      {
+        "tileId": 1,
+        "height": 7
+      },
+      {
+        "tileId": 1,
+        "height": 6
+      },
+      {
+        "tileId": 1,
+        "height": 6
+      },
+      {
+        "tileId": 1,
+        "height": 5
+      },
+      {
+        "tileId": 1,
+        "height": 4
+      },
+      {
+        "tileId": 1,
+        "height": 3
+      },
+      {
+        "tileId": 1,
+        "height": 2
+      },
+      {
+        "tileId": 1,
+        "height": 1
+      }
+    ],
+    [
+      {
+        "tileId": 0,
+        "height": 10
+      },
+      {
+        "tileId": 0,
+        "height": 8
+      },
+      {
+        "tileId": 0,
+        "height": 7
+      },
+      {
+        "tileId": 0,
+        "height": 6
+      },
+      {
+        "tileId": 0,
+        "height": 5
+      },
+      {
+        "tileId": 0,
+        "height": 5
+      },
+      {
+        "tileId": 0,
+        "height": 4
+      },
+      {
+        "tileId": 0,
+        "height": 3
+      },
+      {
+        "tileId": 0,
+        "height": 3
+      },
+      {
+        "tileId": 0,
+        "height": 3
+      },
+      {
+        "tileId": 0,
+        "height": 2
+      },
+      {
+        "tileId": 0,
+        "height": 1
+      },
+      {
+        "tileId": 0,
+        "height": 1
+      },
+      {
+        "tileId": 0,
+        "height": 1
+      },
+      {
+        "tileId": 0,
+        "height": 2
+      }
+    ],
+    [
+      {
+        "tileId": 0,
+        "height": 7
+      },
+      {
+        "tileId": 0,
+        "height": 5
+      },
+      {
+        "tileId": 0,
+        "height": 4
+      },
+      {
+        "tileId": 0,
+        "height": 2
+      },
+      {
+        "tileId": 0,
+        "height": 3
+      },
+      {
+        "tileId": 0,
+        "height": 1
+      },
+      {
+        "tileId": 0,
+        "height": 0
+      },
+      {
+        "tileId": 0,
+        "height": 0
+      },
+      {
+        "tileId": 0,
+        "height": 0
+      },
+      {
+        "tileId": 0,
+        "height": 0
+      },
+      {
+        "tileId": 0,
+        "height": 0
+      },
+      {
+        "tileId": 0,
+        "height": 0
+      },
+      {
+        "tileId": 0,
+        "height": 0
+      },
+      {
+        "tileId": 0,
+        "height": 1
+      },
+      {
+        "tileId": 0,
+        "height": 1
+      }
+    ],
+    [
+      {
+        "tileId": 0,
+        "height": 3
+      },
+      {
+        "tileId": 0,
+        "height": 2
+      },
+      {
+        "tileId": 0,
+        "height": 1
+      },
+      {
+        "tileId": 0,
+        "height": 2
+      },
+      {
+        "tileId": 0,
+        "height": 1
+      },
+      {
+        "tileId": 0,
+        "height": 0
+      },
+      {
+        "tileId": 0,
+        "height": 0
+      },
+      {
+        "tileId": 0,
+        "height": 0
+      },
+      {
+        "tileId": 0,
+        "height": 0
+      },
+      {
+        "tileId": 0,
+        "height": 0
+      },
+      {
+        "tileId": 0,
+        "height": 0
+      },
+      {
+        "tileId": 0,
+        "height": 0
+      },
+      {
+        "tileId": 0,
+        "height": 0
+      },
+      {
+        "tileId": 0,
+        "height": 0
+      },
+      {
+        "tileId": 0,
+        "height": 0
+      }
+    ],
+    [
+      {
+        "tileId": 3,
+        "height": 0
+      },
+      {
+        "tileId": 3,
+        "height": 0
+      },
+      {
+        "tileId": 3,
+        "height": 0
+      },
+      {
+        "tileId": 3,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 1
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 2,
+        "height": 0
+      },
+      {
+        "tileId": 2,
+        "height": 0
+      },
+      {
+        "tileId": 2,
+        "height": 0
+      },
+      {
+        "tileId": 2,
+        "height": 0
+      }
+    ],
+    [
+      {
+        "tileId": 3,
+        "height": 0
+      },
+      {
+        "tileId": 3,
+        "height": 0
+      },
+      {
+        "tileId": 3,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 1
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 2,
+        "height": 0
+      },
+      {
+        "tileId": 2,
+        "height": 0
+      },
+      {
+        "tileId": 2,
+        "height": 0
+      }
+    ],
+    [
+      {
+        "tileId": 3,
+        "height": 0
+      },
+      {
+        "tileId": 3,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 1
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 2,
+        "height": 0
+      },
+      {
+        "tileId": 2,
+        "height": 0
+      }
+    ],
+    [
+      {
+        "tileId": 3,
+        "height": 0
+      },
+      {
+        "tileId": 3,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 1
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 1
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 2,
+        "height": 0
+      },
+      {
+        "tileId": 2,
+        "height": 0
+      }
+    ],
+    [
+      {
+        "tileId": 3,
+        "height": 0
+      },
+      {
+        "tileId": 3,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 1
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 2,
+        "height": 0
+      }
+    ],
+    [
+      {
+        "tileId": 3,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 1
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 1
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 2,
+        "height": 0
+      }
+    ],
+    [
+      {
+        "tileId": 3,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 1
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 1
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 1
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      }
+    ],
+    [
+      {
+        "tileId": 3,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 1
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 1
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 1
+      },
+      {
+        "tileId": 1,
+        "height": 1
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      }
+    ],
+    [
+      {
+        "tileId": 3,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 1
+      },
+      {
+        "tileId": 1,
+        "height": 1
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      },
+      {
+        "tileId": 1,
+        "height": 0
+      }
+    ]
+  ]
+}

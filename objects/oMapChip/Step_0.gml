@@ -1,0 +1,1 @@
+depth = -1000 - iso_draw_get_depth(grid_x, grid_y);
