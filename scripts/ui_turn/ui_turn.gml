@@ -5,7 +5,7 @@
 function ui_turn__entries_to_ids(_entries) {
     var out = array_create(array_length(_entries));
     for (var i = 0; i < array_length(_entries); i++) {
-        out[i] = string(_entries[i].KEY);
+        out[i] = string(_entries[i].key);
     }
     return out;
 }
@@ -17,7 +17,7 @@ function ui_turn__entries_to_ids(_entries) {
 function ui_turn__after_set(_entries) {
     var m = ds_map_create();
     for (var i = 0; i < array_length(_entries); i++) {
-        ds_map_set(m, string(_entries[i].KEY), true);
+        ds_map_set(m, string(_entries[i].key), true);
     }
     return m;
 }

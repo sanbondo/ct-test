@@ -26,8 +26,8 @@ if (status_mode && keyboard_check_pressed(vk_escape)) {
 if (status_mode) {
     var total = get_total_cards();
     if (total > 0) {
-        if (keyboard_check_pressed(vk_left))  sel_index = max(0, sel_index - 1);
-        if (keyboard_check_pressed(vk_right)) sel_index = min(total - 1, sel_index + 1);
+        if (keyboard_check_pressed(vk_left) || gamepad_axis_value(0, gp_axisrh) > 0.5)  sel_index = max(0, sel_index - 1);
+        if (keyboard_check_pressed(vk_right) || gamepad_axis_value(0, gp_axisrh) < -0.5) sel_index = min(total - 1, sel_index + 1);
 
         // 選択が見えるように自動スクロール
         ensure_selected_visible();
@@ -39,7 +39,7 @@ if (status_mode) {
 
 
 // 1) 押してる間だけスクロール（例：SHIFTホールド）
-var hold = keyboard_check(vk_shift);
+var hold = keyboard_check(vk_shift) || abs(gamepad_axis_value(0, gp_axisrh)) > 0.5;
 
 // ★ホールド開始したら “戻り中” を即キャンセルして操作を優先
 if (hold && scroll_return_t > 0) {
@@ -57,8 +57,8 @@ prev_hold = hold;
 
 // 左右入力（例）
 var dir = 0;
-if (keyboard_check(ord("A")) || keyboard_check(vk_right))  dir -= 1;
-if (keyboard_check(ord("D")) || keyboard_check(vk_left)) dir += 1;
+if (keyboard_check(ord("A")) || keyboard_check(vk_right) || gamepad_axis_value(0, gp_axisrh) > 0.5) dir -= 1;
+if (keyboard_check(ord("D")) || keyboard_check(vk_left) || gamepad_axis_value(0, gp_axisrh) < -0.5) dir += 1;
 
 
 

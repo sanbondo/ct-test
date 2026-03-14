@@ -23,6 +23,7 @@ gp_di = -1;
 gp_dj = -1;
 gp_wait = false;
 grid_x = 0; grid_y = 0; grid_h = 0;
+gp_step = -1;
 
 active = true;
 
@@ -32,3 +33,10 @@ x = p0.x;
 y = p0.y;
 
 delete p0;
+
+function jump_to (_gridX, _gridY) {
+	gp_di = _gridX;
+	gp_dj = _gridY;
+	gp_step = 99999;
+	iso_camera_pan_to_grid(oIso._camera, gp_di, gp_dj, 0, 1/6, "in_out_cubic");
+}

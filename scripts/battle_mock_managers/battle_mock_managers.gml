@@ -3,29 +3,21 @@
 function TurnManagerMock() constructor {
     idx = 0;
 
-    // 適当に player/enemy/event を回す
-    get_next_entry_old = function(ctx) {
-        idx += 1;
-
-        // 3回に1回は event カード
-        if (idx % 3 == 0) return { type: "event", event_id: 1000 + idx };
-
-        // 交互に player / enemy
-        if (idx % 2 == 1) return { type: "player", actor_id: 101 };
-        return { type: "enemy", actor_id: 201 };
-    };
-	
 	get_next_entry = function(ctx) {
 		var entries = [];
 		
 		with (_ObjCT) {
-			var result = step_one_with_scheduler(UNITS, SCHEDULER, STATE, true);
-			var next_actor_name = result.ACTOR.NAME;
-			SCHEDULER = result.SCHED;
-			STATE = result.STATE;
+			var simulator = new EventSimulator();
+			var result = simulator.tick_one(false);
+			show_debug_message("--- TICK RESULT: {0}", result);
 			
-			entries = preview_turn_entries(UNITS, SCHEDULER, STATE, 20, !true);
-			ENTRIES = entries;
+			entries = simulator.get_preview_entries(20);
+			show_debug_message("--- NEXT ENTRIES:");
+			show_debug_message(entries);
+			show_debug_message("EVENTS:  {0}", global.BattleRuntime.events.data);
+			show_debug_message("EFFECTS: {0}", global.BattleRuntime.effects.data);
+			
+			delete simulator;
 		}
 		
 		with (obj_turn_ui_controller) {

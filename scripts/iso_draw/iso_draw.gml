@@ -1,6 +1,4 @@
 function iso_draw_get_depth (i, j) {
-	var w = oIso._MapW;
-	var h = oIso._MapH;
 	var r = abs(i) + abs(j);
 	var d = r + (j - 1) + i;
 

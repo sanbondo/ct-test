@@ -309,15 +309,17 @@ function tile_find_unit (grid_x, grid_y, instance_type) {
 
 
 function tile_create_unit (grid_x, grid_y) {
+	var b = global.BattleRuntime.board;
+	
 	var p = iso_to_screen(grid_x, grid_y);
 	var inst = instance_create_depth(p.x, p.y, 0, oUnit);
 	inst.grid_x = grid_x;
 	inst.grid_y = grid_y;
-	inst.grid_h = oIso.GridData[grid_x][grid_y].height;
-	occupy_tile(grid_x, grid_y, inst);
+	inst.grid_h = b.cells[grid_x][grid_y].gridH;
 	
-	delete p;
-	
+	//b.place_unit(
+	//occupy_tile(grid_x, grid_y, inst);
+		
 	return inst;
 }
 
@@ -326,8 +328,13 @@ function tile_create_player (UnitID, grid_x, grid_y) {
 	var inst = tile_create_unit(grid_x, grid_y);
 	with (inst) {
 		sprite_index = icon_Kasen;
+		if (UnitID != "Kasen") sprite_index = icon_Reimu;
 		instance_type = e__InstanceType.Player;
+		
+		UNIT_ID = UnitID;
 	}
+	
+	return inst;
 }
 
 
@@ -359,6 +366,7 @@ function tile_create_enemy (UnitID, grid_x, grid_y) {
 			},
 		};
 	}
+	return inst;
 }
 
 

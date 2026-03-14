@@ -12,6 +12,11 @@ function OverlayBase(_name) constructor {
 	
 	is_active  = true;  // 入力と更新を受けるか
     is_visible = true;  // 描画するか（残したいなら true のまま）
+	
+	// ★結果返却（ActionやUIRouteが拾う）
+	has_result   = false;
+	result_kind  = "";        // "ok" / "cancel" など
+	result_value = undefined; // 選択値など
 
     _super_update = function(ctrl, ctx) {
         // デフォルトは即終了しない

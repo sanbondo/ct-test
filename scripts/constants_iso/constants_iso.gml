@@ -1,6 +1,9 @@
 #macro TILE_W 48
 #macro TILE_H 24
-#macro ISO_SCALE 2
 
-#macro SCREEN_MARGIN_X 150
-#macro SCREEN_MARGIN_Y 150
+#macro ISO_SCALE 2
+#macro VIEW_WIDTH 1280
+#macro VIEW_HEIGHT 720
+
+#macro SCREEN_MARGIN_X 150*111
+#macro SCREEN_MARGIN_Y 150*111

@@ -20,6 +20,10 @@ status = e__Iso_Status.Idle;
 
 global.SelectedUnit = noone;
 
+_MapW = global.BattleRuntime.board.width;
+_MapH = global.BattleRuntime.board.height;
+GridData = global.BattleRuntime.board.cells;
+
 function load_map (filename) {
 	var data = json_load(filename);
 	
@@ -80,7 +84,7 @@ function create_tiles () {
 function create_cursor () {
 	var i = floor(_MapW / 2);
 	var j = floor(_MapH / 2);
-	var h = GridData[i][j].height;
+	var h = GridData[i][j].gridH;
 	var p = iso_to_screen_elev(i, j, h);
 	
 	var inst = instance_create_depth(p.x, p.y, 0, oCursor);
@@ -97,7 +101,7 @@ function create_cursor () {
 }
 
 function move_unit (unit_id, dest_i, dest_j, step_size) {
-	var dest_height = GridData[dest_i][dest_j].height;
+	var dest_height = GridData[dest_i][dest_j].gridH;
 	var dest_pos = iso_to_screen_elev(dest_i, dest_j, dest_height * (unit_id.object_index == oCursor));
 	var distance = point_distance(unit_id.x, unit_id.y, dest_pos.x, dest_pos.y);
 	var direct = point_direction(unit_id.x, unit_id.y, dest_pos.x, dest_pos.y);

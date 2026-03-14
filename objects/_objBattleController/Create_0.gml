@@ -4,11 +4,16 @@
 // ※ Draw GUIイベントを使う想定（下に書く）
 
 // ctx（共有状態）
-ctx = {
+global.ctx = {
     turn_count: 0,
     max_turn: 10,
     end_reason: "",
     next_entry: undefined,
+	
+	players: [],
+	playerByUnitId: {},
+	enemies: [],
+	enemyByUnitId: {},
 };
 
 // Managers
@@ -21,11 +26,11 @@ phase_stack = StackCreate();
 // push/pop helpers（Phaseがctrl.push_phaseを呼べるように）
 push_phase = function(ph) {
     stack_push(phase_stack, ph);
-    ph._enter(self, ctx);
+    ph._enter(self, global.ctx);
 };
 pop_phase = function() {
     var ph = stack_pop(phase_stack);
-    if (!is_undefined(ph)) ph._exit(self, ctx);
+    if (!is_undefined(ph)) ph._exit(self, global.ctx);
     return ph;
 };
 peek_phase = function() {

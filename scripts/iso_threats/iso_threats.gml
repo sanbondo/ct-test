@@ -9,7 +9,6 @@ function ThreatEntry(_enemyId, _viaMove, _moveX, _moveY) constructor {
 function threats_init () {
 	for (var i=0; i<oIso._MapW; i++) {
 		for (var j=0; j<oIso._MapH; j++) {
-			struct_destroy(oIso.GridData[i][j].threats);
 			oIso.GridData[i][j].threats = [];
 		}
 	}

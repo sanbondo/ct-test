@@ -1,7 +1,7 @@
 {
   "resourceType": "GMScript",
   "resourceVersion": "1.0",
-  "name": "ActionShowUnitMenu",
+  "name": "ActionMoveRoot",
   "isCompatibility": false,
   "isDnD": false,
   "parent": {

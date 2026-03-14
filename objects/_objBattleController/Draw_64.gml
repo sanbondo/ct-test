@@ -8,9 +8,9 @@ draw_set_alpha(1);
 // 現在のPhaseを描く（base + overlays）
 var ph = peek_phase();
 if (!is_undefined(ph)) {
-    ph.draw(self, ctx);
+    ph.draw(self, global.ctx);
 }
 
 // 右下にデバッグ
 draw_text(display_get_gui_width() - 220, display_get_gui_height() - 40,
-    "turn=" + string(ctx.turn_count) + " reason=" + string(ctx.end_reason));
+    "turn=" + string(global.ctx.turn_count) + " reason=" + string(global.ctx.end_reason));

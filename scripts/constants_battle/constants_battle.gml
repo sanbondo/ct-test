@@ -1,0 +1,4 @@
+#macro TEAM_PLAYER "PLAYER"
+#macro TEAM_ENEMY "ENEMY"
+#macro TEAM_ALL "ALL"
+

@@ -1,18 +1,36 @@
-draw_set_alpha(alpha);
-
-var w = card_w;
-var h = card_h;
-
+// controller scroll offset
 var sx = 0;
+var bx = 0;
+var fade_w = 60; // フェード幅(px) ここを好みで調整
+
 if (instance_exists(obj_turn_ui_controller)) {
-    sx = obj_turn_ui_controller.scroll_x;
+    var ctrl = obj_turn_ui_controller;
+    sx = ctrl.scroll_x;
+    bx = ctrl.base_x;     // 境界
+    // fade_w を controller 側で持ちたいなら ctrl.fade_w でもOK
 }
 
 var px = x + sx;
 var py = y;
 
-var w = 96;
-var h = 28;
+// --- scroll fade factor (multiply) ---
+// base_x より左: 0..1でフェードアウト
+// base_x より右: 1でフェードイン（=そのまま）
+var sf = 1;
+
+if (px < bx) {
+    // px==bx で 1、px<=bx-fade_w で 0 にしたい
+    sf = (px - (bx - fade_w)) / fade_w; // 線形
+    sf = clamp(sf, 0, 1);
+} else {
+    sf = 1;
+}
+
+// 既存の alpha と掛け算（上書きしない）
+draw_set_alpha(alpha * sf);
+
+var w = obj_turn_ui_controller.card_w;
+var h = obj_turn_ui_controller.card_h;
 
 // default
 draw_set_color(c_gray);
@@ -20,15 +38,18 @@ draw_set_color(c_gray);
 if (!is_undefined(entry)) {
 
     // ★イベントカードは背景色を固定で変える（最優先）
-    if (!is_undefined(entry.KIND) && entry.KIND == "EVENT") {
+	if (entry.entryType == ENTRY_TYPE_EVENT) {
         draw_set_color(c_yellow); // 好みで。c_orangeでもOK
     }
     else {
         // UNITカード：TEAMで色分け（今のまま）
-        if (entry.TEAM == "ALLY") {
+		var instanceId = entry.payload.instanceId;
+		var unit = global.BattleRuntime.units.get(instanceId);
+		label = unit.unitId;
+        if (unit.team == "PLAYER") {
             draw_set_color(c_blue);
         }
-        else if (entry.TEAM == "ENEMY") {
+        else if (unit.team == "ENEMY") {
             draw_set_color(c_red);
         }
     }

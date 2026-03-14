@@ -1,31 +1,31 @@
 
 
+// advance any active camera pans
+iso_camera_update();
+
 switch (step) {
 	case e__Iso_Step.Idle:
-		MapFilename = "iso_map4.json";
 		step = e__Iso_Step.Init;
 		break;
 		
 	case e__Iso_Step.Init:
-		load_map(MapFilename);
+		load_map(global.MapFilename);
 		TileSprites = load_tile_sprites();
 		
-		create_tiles();
+		//create_tiles();
 		create_cursor();
-		threats_init();
+		//threats_init();
 		
-		tile_create_player("Kasen", 4, 4);
-		tile_create_player("Reimu", 5, 6);
-		tile_create_enemy("Kedama", 8, 8);
-		
-		threats_build_all();
+		//threats_build_all();
 		
 		step = e__Iso_Step.SelectPlayer;
 		status = e__Iso_Status.SelectMap;
-		oCursor.status = e__Cursor_Status.Active;
+		oCursor.status = e__Cursor_Status.Inactive;
+		oIso.move_unit(oCursor, 4, 4, 100);
 		break;
 		
 	case e__Iso_Step.SelectPlayer:
+		break;
 		if (status == e__Iso_Status.SelectMap) {
 			if (gamepad_button_check_pressed(0, gp_face2)) {
 				var inst = tile_find_unit(oCursor.grid_x, oCursor.grid_y, e__InstanceType.Player);
@@ -66,6 +66,7 @@ switch (step) {
 			if (array_length(MovePath) > 0) {
 				if (oIso.move_unit(global.SelectedUnit, gp_di, gp_dj, 5)) {
 					array_delete(oIso.MovePath, 0, 1);
+			
 			
 					if (array_length(MovePath) > 0) {
 						gp_di = MovePath[0][0];

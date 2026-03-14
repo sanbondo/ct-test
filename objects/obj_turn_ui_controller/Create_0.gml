@@ -4,12 +4,12 @@ pool = ds_list_create();       // reusable card instances
 // Layout
 max_visible = 10; 
 N = 20;
-base_x = 120;
+base_x = 420;
 base_y = 64 + 600;
-gap_x = 110;
+gap_x = 80;
 
 // --- card visual size (for scroll bar length calc etc.) ---
-card_w = 96;
+card_w = 64;
 card_h = 28;
 
 // --- scroll state ---
@@ -135,6 +135,7 @@ function release_card(_card_id, _key_str) {
 /// entries_after: array of structs {TURN_ID, NAME, ...}
 /// -------------------------------------------------------
 function update_cards(_entries_after) {
+	show_debug_message(_entries_after);
     var after_set = ui_turn__after_set(_entries_after);
 
     // 1) Fade-out cards that are no longer in range (current - after)
@@ -159,7 +160,7 @@ function update_cards(_entries_after) {
     // 2) Place / create cards for after list (left->right)
     for (var i = 0; i < array_length(_entries_after); i++) {
         var entry = _entries_after[i];
-        var key2 = string(entry.KEY);
+        var key2 = string(entry.key);
         var target_x = slot_x(i);
 
         if (ds_map_exists(cards_by_id, key2)) {
@@ -170,7 +171,6 @@ function update_cards(_entries_after) {
             card2.talpha = 1;
 
             // label update (in case)
-            card2.label = entry.NAME;
 			card2.entry = entry;
 
             card2.pending_release = false;
@@ -181,7 +181,6 @@ function update_cards(_entries_after) {
             var cnew = acquire_card();
 
             cnew.turn_id_str = key2;
-            cnew.label = entry.NAME;
 			cnew.entry = entry;
 
             // Spawn slightly to the right of final slot

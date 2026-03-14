@@ -18,6 +18,8 @@ if (d_up || d_down || d_left || d_right) {
 
 var step_size = 5 * (1 + gamepad_button_check(gp, gp_face3));
 
+step_size = (gp_step > 0) ? gp_step : step_size;
+
 if (status == e__Cursor_Status.Active) {
 	if (d_up && grid_y > 0) {
 		gp_di = grid_x;
@@ -38,7 +40,7 @@ if (status == e__Cursor_Status.Active) {
 
 	if (gp_di != -1 || gp_dj != -1) {
 		if (oIso.move_unit(self, gp_di, gp_dj, step_size)) {
-			gp_di = -1; gp_dj = -1;
+			gp_di = -1; gp_dj = -1; gp_step = -1;
 		}
 	}
 }

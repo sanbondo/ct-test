@@ -3,7 +3,7 @@ var ph = peek_phase();
 if (is_undefined(ph)) exit;
 
 // 更新
-ph.update(self, ctx);
+ph.update(self, global.ctx);
 
 // フェーズ終了なら遷移
 if (ph.is_done) {
@@ -19,15 +19,15 @@ if (ph.is_done) {
         push_phase(new PhaseRun());
     }
     else if (r == "push_player") {
-        var e = ctx.next_entry;
-        push_phase(new PhasePlayerTurn(e.UNIT_ID));
+        var e = global.ctx.next_entry;
+        push_phase(new PhasePlayerTurn(e.payload.instanceId));
     }
     else if (r == "push_enemy") {
-        var e2 = ctx.next_entry;
-        push_phase(new PhaseEnemyTurn(e2.UNIT_ID));
+        var e2 = global.ctx.next_entry;
+        push_phase(new PhaseEnemyTurn(e2.payload.instanceId));
     }
     else if (r == "push_event") {
-        var e3 = ctx.next_entry;
+        var e3 = global.ctx.next_entry;
         push_phase(new PhaseEvent(e3.EVENT_ID, "card"));
     }
     else if (r == "to_teardown") {

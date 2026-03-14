@@ -10,8 +10,10 @@ function PhaseBase(_name) constructor {
     actions  = StackCreate();
     overlays = StackCreate();
     base_layers = []; // 下から順に描く
+	ui = new UIRouterCreate(self);
 
     can_accept_input = true;
+    input_consumed = false;
 
     _super_enter = function(ctrl, ctx) { LOG("PHASE ENTER: " + name); };
     _exit  = function(ctrl, ctx) { LOG("PHASE EXIT : " + name); };
@@ -24,11 +26,8 @@ function PhaseBase(_name) constructor {
             if (!is_undefined(lay) && is_method(lay.draw)) lay.draw(ctrl, ctx);
         }
 
-        // overlays (下から上)
-        for (var j = 0; j < stack_len(overlays); j++) {
-            var ov = overlays.items[j];
-            if (!is_undefined(ov) && is_method(ov.draw) && ov.is_visible) ov.draw(ctrl, ctx);
-        }
+        // UI描画は router に任せる
+		ui.draw(ctrl, ctx);
     };
 
     // 入力先：overlayがあればそのトップ、無ければPhase
@@ -45,23 +44,13 @@ function PhaseBase(_name) constructor {
 
     // 進行ルール（重要）
     _super_update = function(ctrl, ctx) {
-        // 1) overlayがあれば、トップからactiveなものを探して更新
-	    for (var k = stack_len(overlays) - 1; k >= 0; k--) {
-	        var ov = overlays.items[k];
-	        if (!is_undefined(ov) && ov.is_visible && ov.is_active) {
-	            ov.update(ctrl, ctx);
+        input_consumed = false;
 
-	            // 終了ならpop（※この挙動は今まで通り）
-	            if (ov.is_done) {
-	                ov._exit(ctrl, ctx);
-	                array_delete(overlays.items, k, 1);
-	            }
-	            return; // overlayが更新されたらここで終わり
-	        }
-	    }
+		// 1) UI更新（キャンセル挙動もここに集約できる）
+	    ui._update(ctrl, ctx, self);
 
-        // 2) base layerのupdate（必要なら）
-        for (var i = 0; i < array_length(base_layers); i++) {
+	    // 2) base layer update（必要なら）
+	    for (var i = 0; i < array_length(base_layers); i++) {
             var lay = base_layers[i];
             if (!is_undefined(lay)) {
 				if (!is_undefined(lay.update) && is_method(lay.update)) lay.update(ctrl, ctx);
@@ -82,14 +71,6 @@ function PhaseBase(_name) constructor {
             }
             return;
         }
-		
-		// Don't be done if inactive or invisible overlays exist
-		for (var k = stack_len(overlays) - 1; k >= 0; k--) {
-	        var ov = overlays.items[k];
-	        if (!is_undefined(ov) && (!ov.is_visible || !ov.is_active)) {
-				return;
-			}
-		}
 
         // 4) actionが空なら phase完了（デフォルト）
         is_done = true;
