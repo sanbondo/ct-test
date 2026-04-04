@@ -13,6 +13,8 @@ function PhaseEnter() : PhaseBase("ENTER") constructor {
 		global.UnitSaveDB = new UnitSaveDB("mock");
 		global.EffectGroupDB = new EffectGroupDB("mock");
 		global.EffectDB = new EffectDB("mock");
+		global.AbilityMasterDB = new AbilityMasterDB("mock");
+		global.AnimationMasterDB = new AnimationMasterDB("mock");
 		
 		var isoMap = new IsoMap();
 		isoMap.load_from_file("iso_map4.json");
@@ -41,7 +43,7 @@ function PhaseEnter() : PhaseBase("ENTER") constructor {
 		
 		show_debug_message("-- SETUP COMPLETE --");
 		show_debug_message(global.BattleRuntime.units.get_keys());
-		
+		show_debug_message(global.TargetingType);
 	
 		global.SessionData = new SessionData("Test01");
 

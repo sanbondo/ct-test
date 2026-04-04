@@ -108,18 +108,20 @@ function move_unit (unit_id, dest_i, dest_j, step_size) {
 	
 	var grid_distance = point_distance(0, 0, TILE_W, TILE_H) / 2;
 	
-	if (dest_i < unit_id.grid_x) {
-		unit_id.image_xscale = 1;
-		unit_id.sprite_index = icon_Kasen2;
-	} else if (dest_i > unit_id.grid_x) {
-		unit_id.image_xscale = -1;
-		unit_id.sprite_index = icon_Kasen;
-	} else if (dest_j < unit_id.grid_y) {
-		unit_id.sprite_index = icon_Kasen2;
-		unit_id.image_xscale = -1;
-	} else if (dest_j > unit_id.grid_y) {
-		unit_id.sprite_index = icon_Kasen;
-		unit_id.image_xscale = 1;
+	if (unit_id.object_index == oUnit) {
+		if (dest_i < unit_id.grid_x) {
+			unit_id.image_xscale = 1;
+			unit_id.sprite_index = unit_id.sprite_back;
+		} else if (dest_i > unit_id.grid_x) {
+			unit_id.image_xscale = -1;
+			unit_id.sprite_index = unit_id.sprite_front;
+		} else if (dest_j < unit_id.grid_y) {
+			unit_id.sprite_index = unit_id.sprite_back;
+			unit_id.image_xscale = -1;
+		} else if (dest_j > unit_id.grid_y) {
+			unit_id.sprite_index = unit_id.sprite_front;
+			unit_id.image_xscale = 1;
+		}
 	}
 	
 	var dx = step_size * cos(degtorad(direct));

@@ -46,6 +46,7 @@ if (!is_undefined(entry)) {
 		var instanceId = entry.payload.instanceId;
 		var unit = global.BattleRuntime.units.get(instanceId);
 		label = unit.unitId;
+		sprite = global.ImageMasterDB.get(string("icon_{0}", label)).spriteId;
         if (unit.team == "PLAYER") {
             draw_set_color(c_blue);
         }
@@ -62,7 +63,8 @@ if (instance_exists(obj_turn_ui_controller)) {
     selected = ctrl.status_mode && (list_index == ctrl.sel_index);
 }
 
-draw_rectangle(px - w * 0.5, py - h * 0.5, px + w * 0.5, py + h * 0.5, false);
+// draw_rectangle(px - w * 0.5, py - h * 0.5, px + w * 0.5, py + h * 0.5, false);
+draw_sprite_ext(sprite, 0, px, py, 2, 2, 0, c_white, alpha * sf);
 
 if (selected) {
     draw_set_color(c_white);

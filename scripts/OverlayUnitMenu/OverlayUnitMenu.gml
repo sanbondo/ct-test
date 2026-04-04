@@ -1,7 +1,7 @@
 function OverlayUnitMenu(_actor_id) : UIOverlayBase("OverlayUnitMenu") constructor {
     items = ["Move", "Attack", "Skill", "Wait"];
-	var _ux = 1000;
-	var _uy = 100;
+	var _ux = 800;
+	var _uy = 200;
 
     w = 220;
     h = 40 + array_length(items) * 26;

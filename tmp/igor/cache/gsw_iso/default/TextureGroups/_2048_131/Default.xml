@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureGroup>
+  <texture scale="1" mipsToGenerate="0" texwidth="256" texheight="512">Default_0.bz2</texture>
+  <tpe x="0" y="2" tpage="Default_0">Font1_Font1.tpe</tpe>
+  <tpe x="2" y="134" tpage="Default_0">baku01_blue_aa6eb662-37fc-4c5c-b25d-12fce40df726.tpe</tpe>
+  <tpe x="2" y="214" tpage="Default_0">baku01_blue_e7493c3e-0141-4cff-9a22-80874000c0af.tpe</tpe>
+  <tpe x="2" y="290" tpage="Default_0">baku01_blue_bff21de4-67aa-490a-b0ab-d182acfa8479.tpe</tpe>
+  <tpe x="2" y="355" tpage="Default_0">tile00_c0e7f636-2be9-4fab-bb86-ed56d2047aae.tpe</tpe>
+  <tpe x="2" y="431" tpage="Default_0">tile01_e9ca5521-6b1a-4332-926f-a65e8cc0afb3.tpe</tpe>
+  <tpe x="54" y="355" tpage="Default_0">tile03_fe15251f-3392-4beb-b78f-7f1e7dc78ab2.tpe</tpe>
+  <tpe x="66" y="290" tpage="Default_0">Sprite7_1497ce39-ac14-4919-bbdd-faf773e486ca.tpe</tpe>
+  <tpe x="114" y="134" tpage="Default_0">tile02_3a1030fd-8733-4c5c-b0da-1ed2ed1877eb.tpe</tpe>
+  <tpe x="82" y="174" tpage="Default_0">Sprite7_7f278b05-e0f9-441a-bd45-63808cbefdcf.tpe</tpe>
+  <tpe x="122" y="174" tpage="Default_0">Sprite7_168c1f38-8f53-47fc-ad04-9eb2e9881a33.tpe</tpe>
+  <tpe x="164" y="174" tpage="Default_0">baku01_blue_a0bb2486-8b32-4bb5-814e-9dba9348c28d.tpe</tpe>
+  <tpe x="122" y="213" tpage="Default_0">baku01_blue_03695645-0d01-4f43-ae0f-4b8465e5a1a4.tpe</tpe>
+  <tpe x="114" y="251" tpage="Default_0">Sprite7_5f919719-3004-4326-8ccd-2b97d8cad340.tpe</tpe>
+  <tpe x="79" y="216" tpage="Default_0">Sprite7_e4674c86-86e2-4e2c-8385-78c3ce069317.tpe</tpe>
+  <tpe x="79" y="252" tpage="Default_0">icon_Marisa_1fc27d47-b5b3-4df0-913d-47057da6c279.tpe</tpe>
+  <tpe x="114" y="287" tpage="Default_0">Sprite7_22dc6a18-e35c-4502-8ef2-da6730990e0a.tpe</tpe>
+  <tpe x="114" y="326" tpage="Default_0">Sprite7_f3003733-df04-4e76-8cd8-be8817060488.tpe</tpe>
+  <tpe x="106" y="361" tpage="Default_0">Sprite7_8574b3b7-6111-4ae6-a867-4f11fdc817ff.tpe</tpe>
+  <tpe x="106" y="398" tpage="Default_0">icon_Kasen2_071c3b19-3ee6-40a8-8176-07e7d1a76ee8.tpe</tpe>
+  <tpe x="54" y="407" tpage="Default_0">icon_Kasen2_86b2d1d9-0934-4cbc-b616-4413a5249e0e.tpe</tpe>
+  <tpe x="84" y="434" tpage="Default_0">icon_Reimu_de81e8de-6af3-4e31-a0fa-e741484ac8eb.tpe</tpe>
+  <tpe x="113" y="434" tpage="Default_0">icon_Reimu2_de81e8de-6af3-4e31-a0fa-e741484ac8eb.tpe</tpe>
+  <tpe x="54" y="442" tpage="Default_0">icon_Kasen_acf5ea8f-1631-4f7d-a096-3bd6e60b34c4.tpe</tpe>
+  <tpe x="82" y="469" tpage="Default_0">icon_Kasen_49972c0d-f80b-443b-9f5c-192095826116.tpe</tpe>
+  <tpe x="110" y="469" tpage="Default_0">baku01_blue_4795ea4e-b275-4521-b51f-c50c7cc54d91.tpe</tpe>
+  <tpe x="84" y="407" tpage="Default_0">icon_Kedama_856ea105-d201-4965-92f5-3aadc0c39cb0.tpe</tpe>
+  <tpe x="54" y="478" tpage="Default_0">icon_Kedama2_856ea105-d201-4965-92f5-3aadc0c39cb0.tpe</tpe>
+</TextureGroup>

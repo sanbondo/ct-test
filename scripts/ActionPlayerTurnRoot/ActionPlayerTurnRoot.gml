@@ -5,6 +5,7 @@
 
 function ActionPlayerTurnRoot(_actor_id) : ActionBase("ActionPlayerTurnRoot") constructor {
     actor_id = _actor_id;
+	actor = global.BattleRuntime.units.get(actor_id);
 
     // route名（ミス防止）
     ROUTE_UNIT  = "UNIT_MENU";
@@ -12,7 +13,6 @@ function ActionPlayerTurnRoot(_actor_id) : ActionBase("ActionPlayerTurnRoot") co
     ROUTE_TURN  = "TURN_ORDER";
     ROUTE_GLOB  = "GLOBAL_MENU";
     ROUTE_ATK   = "ATTACK_LIST";
-    ROUTE_MOVE  = "MOVE_TARGET";
 
     // 内部ステート（今は最小）
     started = false;
@@ -27,6 +27,8 @@ function ActionPlayerTurnRoot(_actor_id) : ActionBase("ActionPlayerTurnRoot") co
 	        new OverlayUnitMenu(actor_id),
 	        { underlay: "keep", cancel: "delegate", auto_pop_on_result: false }
 	    );
+		
+		oCursor.jump_to(actor.gridX, actor.gridY);
     };
 
     _top_route_name = function(phase) {
@@ -73,26 +75,13 @@ function ActionPlayerTurnRoot(_actor_id) : ActionBase("ActionPlayerTurnRoot") co
         }
     };
 
-    _open_attack_list = function(ctrl, ctx, phase) {
-        if (_in_turn_order(phase)) return;
+    _clear_route_result = function(phase) {
+        var r = phase.ui.peek_route();
+        if (is_undefined(r)) return;
 
-        phase.ui.push_route(
-            ctrl, ctx,
-            ROUTE_ATK,
-            new OverlayAttackList(actor_id),
-            { underlay: "suspend", cancel: "pop_route" }
-        );
-    };
-
-    _open_move_target = function(ctrl, ctx, phase) {
-        if (_in_turn_order(phase)) return;
-
-        phase.ui.push_route(
-            ctrl, ctx,
-            ROUTE_MOVE,
-            new OverlaySlideDialog("Move", "Pick destination (mock)  Esc=Back"),
-            { underlay: "suspend", cancel: "pop_route" }
-        );
+        r.result_kind = "";
+        r.result_value = undefined;
+        r.has_result = false;
     };
 
     _consume_unit_menu = function(ctrl, ctx, phase) {
@@ -117,13 +106,12 @@ function ActionPlayerTurnRoot(_actor_id) : ActionBase("ActionPlayerTurnRoot") co
             switch (val) {
 				case "Move":
 					phase.push_action(ctrl, ctx, new ActionMoveRoot(phase.actor_id));
-					r.result_kind = "";
-					r.result_value = undefined;
-					r.has_result = false;
+					_clear_route_result(phase);
 					break;
 				
                 case "Attack":
-                    //_open_attack_list(ctrl, ctx, phase);
+                    phase.push_action(ctrl, ctx, new ActionAbilityRoot(phase.actor_id));
+                    _clear_route_result(phase);
                     break;
 					
                 case "Skill":
@@ -153,6 +141,9 @@ function ActionPlayerTurnRoot(_actor_id) : ActionBase("ActionPlayerTurnRoot") co
                     break;
                 case "Wait":
                     phase.req_end_turn = true; // Phaseへ手番終了通知
+
+                    var actor = global.BattleRuntime.units.get(phase.actor_id);
+                    actor.isActed = true; // UnitRuntimeの行動済みフラグも立てる（UIの表示に使う）
                     is_done = true;            // root action終了
                     break;
             }

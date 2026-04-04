@@ -9,6 +9,7 @@ function MoveData() constructor {
 function MoveMap(_board) : BoardMapBase(_board, MoveData) constructor {
 	originX = undefined;
 	originY = undefined;
+    ignoreInstanceId = undefined;
 	
 	get_key = function(_x, _y) {
         return string(_x) + "," + string(_y);
@@ -34,34 +35,46 @@ function MoveMap(_board) : BoardMapBase(_board, MoveData) constructor {
     };
 
     can_enter = function( _unit, _x, _y) {
-		var cell = board.cells[_x][_y];
+        var cell = board.cells[_x][_y];
         var occ = cell.occupantInstanceId;
-		if (occ != noone) {
-			var occUnit = global.BattleRuntime.units.get(occ);
-			
-			if (occUnit.team == _unit.team) {
-				return true;
-			}
-			else {
-				return false;
-			}
-		}
-		
-		// check terrain, wall, etc.
+        if (occ != noone) {
+            // If this occupant is the ignored instance, treat as empty
+            if (!is_undefined(ignoreInstanceId) && occ == ignoreInstanceId) {
+                // allow entry
+                show_debug_message("can_enter: Ignoring occupant {0} at ({1},{2}) due to ignoreInstanceId!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!", occ, _x, _y);
+            } else {
+                var occUnit = global.BattleRuntime.units.get(occ);
+                if (occUnit.team == _unit.team) {
+                    return true;
+                }
+                else {
+                    return false;
+                }
+            }
+        }
+
+        // check terrain, wall, etc.
 
         return true;
     };
 	
-	can_stop_on = function( _unit, _x, _y) {
-		if (board.is_occupied(_x, _y)) return false;
-		
-		return true;
-	}
+    can_stop_on = function( _unit, _x, _y) {
+        if (board.is_occupied(_x, _y)) {
+            var occ = board.get_unit_at(_x, _y);
+            if (!is_undefined(ignoreInstanceId) && occ == ignoreInstanceId) return true;
+            return false;
+        }
+
+        return true;
+    }
 	
 	/// @param {Struct.PlayerRuntime} _unit
-	compute = function(_unit) {
+    compute = function(_unit, _ignoreInstanceId) {
         reset();
 		
+        // set optional ignore id for this compute run
+        ignoreInstanceId = _ignoreInstanceId;
+
 		originX = _unit.gridX;
 		originY = _unit.gridY;
 
@@ -91,11 +104,11 @@ function MoveMap(_board) : BoardMapBase(_board, MoveData) constructor {
             var cx = p.x;
             var cy = p.y;
 
-            // Check occupation like in old code
+            // Check occupation
             if (board.is_occupied(cx, cy) && !(cx == origin_x && cy == origin_y)) {
                 var occ = board.get_unit_at(cx, cy);
                 // Assuming unit_id is the instance id, and if same, allow
-                if (occ != unit_id) continue;
+                if (occ != unit_id && occ != ignoreInstanceId) continue;
             }
 
             data[cx][cy].reachable = true;

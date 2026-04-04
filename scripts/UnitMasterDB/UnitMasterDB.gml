@@ -13,6 +13,8 @@ function UnitData (_unit_id, params={}) constructor {
 	mov = 4;
 	base_count = 3;
 
+    abilities = []; // abilityIds
+
     var keys = variable_struct_get_names(params);
     for (var i=0; i<array_length(keys); i++) {
         var key = keys[i];
@@ -40,10 +42,10 @@ function UnitMasterDB(_source) : DataDBBase("UnitMaster", _source) constructor {
         clear();
 
         add_records([
-			new UnitData("Reimu", { hpMax: 1000, mpMax: 150, atk: 60, def: 40, agi: 20 }),
-			new UnitData("Marisa", { hpMax: 1100, mpMax: 200, atk: 90, def: 40, agi: 25 }),
-			new UnitData("Kasen", { hpMax: 1400, mpMax: 180, atk: 90, def: 60, agi: 15 }),
-			new UnitData("Kedama", { hpMax: 900, mpMax: 120, atk: 65, def: 45, agi: 20 }),
+			new UnitData("Reimu", { hpMax: 1000, mpMax: 150, atk: 60, def: 40, agi: 20, abilities: ["TEST_ABILITY_1"] }),
+			new UnitData("Marisa", { hpMax: 1100, mpMax: 200, atk: 90, def: 40, agi: 25, abilities: ["TEST_ABILITY_1"] }),
+			new UnitData("Kasen", { hpMax: 1400, mpMax: 180, atk: 90, def: 60, agi: 15, abilities: ["TEST_ABILITY_1", "TEST_ABILITY_2"] }),
+			new UnitData("Kedama", { hpMax: 900, mpMax: 120, atk: 65, def: 45, agi: 20, abilities: ["TEST_ABILITY_1"] }),
 		], "unitId");
 
         is_loaded = true;

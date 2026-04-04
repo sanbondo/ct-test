@@ -17,6 +17,7 @@ function BoardRuntime(_isoMap) constructor {
 	width = _isoMap.width;
 	height = _isoMap.height;
 	
+	/// @type { Array<Array<Struct.BoardCell>> }
 	cells = array_create(width);
 	for (var i=0; i<width; i++) {
 		cells[i] = array_create(height);
@@ -37,6 +38,12 @@ function BoardRuntime(_isoMap) constructor {
 	get_cell = function(_i, _j) {
 		if (!is_inside(_i, _j)) return undefined;
 		else return cells[_i][_j];
+	}
+
+	get_cell_height = function(_i, _j) {
+		var cell = get_cell(_i, _j);
+		if (is_undefined(cell)) return undefined;
+		else return cell.gridH;
 	}
 	
 	get_unit_at = function(_i, _j, team=noone) {
@@ -112,12 +119,16 @@ function BoardRuntime(_isoMap) constructor {
 		var u = _unitRuntime;
 		var p = iso_to_screen(u.gridX, u.gridY);
 		var s = string("icon_{0}", u.unitId);
+		var s2 = string("icon_{0}2", u.unitId);
 		var inst = instance_create_depth(p.x, p.y, 0, oUnit);
 		inst.grid_x = u.gridX;
 		inst.grid_y = u.gridY;
 		inst.grid_h = cells[u.gridX][u.gridY].gridH;
 		inst.sprite_index = global.ImageMasterDB.get(s).spriteId;
+		inst.sprite_front = global.ImageMasterDB.get(s).spriteId;
+		inst.sprite_back = global.ImageMasterDB.get(s2).spriteId;
 		inst.instance_type = _instanceType;
+		inst.parentUnit = u;
 		
 		u.artId = inst;
 		u.gridH = inst.grid_h;

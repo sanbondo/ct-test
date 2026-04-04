@@ -36,6 +36,8 @@ function PhaseSetup() : PhaseBase("SETUP") constructor {
 			}
 		}
 
+		ctx.current_turn = TEAM_PLAYER;
+
         // 例：入場時イベントをoverlayで出す（任意）
         //push_overlay(ctrl, ctx, new OverlaySlideDialog("Stage Start", "This is a mock setup overlay."));
 		//push_overlay(ctrl, ctx, new OverlayGlobalMenu());

@@ -17,6 +17,22 @@ if (t.data[cx][cy].threatened) {
 	}
 }
 
+if (gamepad_button_check(0, gp_face4)) {
+	if (t.data[cx][cy].threatened_for_other) {
+		var ids = t.data[cx][cy].threateningOtherEnemyInstanceIds;
+		var candidateIds = t.data[cx][cy].threateningOtherCandidateIds;
+		for (var i=0; i<array_length(ids); i++) {		
+			var en = global.BattleRuntime.units.get(ids[i]);
+			var candidate = global.BattleRuntime.units.get(candidateIds[i]);
+			var art = en.artId;
+			var candidateArt = candidate.artId;
+			var p1 = iso_to_screen_elev(candidateArt.grid_x, candidateArt.grid_y, candidateArt.grid_h);
+			var p2 = iso_to_screen_elev(art.grid_x, art.grid_y, art.grid_h);
+			draw_line(p1.x * ISO_SCALE, p1.y * ISO_SCALE, p2.x * ISO_SCALE, p2.y * ISO_SCALE);
+		}
+	}
+}
+
 exit;
 var vx = camera_get_view_x(oIso._camera);
 var vy = camera_get_view_y(oIso._camera);

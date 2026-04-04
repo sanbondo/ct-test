@@ -9,6 +9,7 @@ global.ctx = {
     max_turn: 10,
     end_reason: "",
     next_entry: undefined,
+    current_turn: undefined,
 	
 	players: [],
 	playerByUnitId: {},
@@ -17,7 +18,8 @@ global.ctx = {
 };
 
 // Managers
-turn_manager = new TurnManagerMock();
+//turn_manager = new TurnManagerMock();
+turn_manager = new HybridTurnManager();
 event_runner = new EventRunnerMock();
 
 // PhaseStack

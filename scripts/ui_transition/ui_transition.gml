@@ -154,15 +154,14 @@ function UITransitionComposite(_list, _dur) : UITransitionBase() constructor {
     };
 
     eval = function(_base_x, _base_y) {
-        var x1 = _base_x, y1 = _base_y;
+        var current_x = _base_x, current_y = _base_y;
         var a = 1, sx = 1, sy = 1;
 
         var n = array_length(list);
         for (var i=0; i<n; i++) {
-            var r = list[i].eval(_base_x, _base_y);
+            var r = list[i].eval(current_x, current_y);
 
-            // 位置：最後のものを採用（Slideなど）
-            x1 = r.x; y1 = r.y;
+            current_x = r.x; current_y = r.y;
 
             // alpha/scale：乗算合成
             a  *= r.a;
@@ -170,6 +169,6 @@ function UITransitionComposite(_list, _dur) : UITransitionBase() constructor {
             sy *= r.sy;
         }
 
-        return new UITweenResult(x1, y1, a, sx, sy);
+        return new UITweenResult(current_x, current_y, a, sx, sy);
     };
 }

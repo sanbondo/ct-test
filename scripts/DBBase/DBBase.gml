@@ -138,4 +138,8 @@ function DataDBBase(_name, _source="none") constructor {
 
         return is_loaded;
     };
+	
+	if (!is_undefined(_source)) {
+		load({ mode: _source });
+	}
 }

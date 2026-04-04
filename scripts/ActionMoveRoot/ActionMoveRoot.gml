@@ -34,7 +34,8 @@ function ActionMoveRoot(_actor_id) : ActionBase("ActionMoveRoot") constructor {
 				show_debug_message("Recomputing move range...");
 				board.analysis.moveMap.compute(actor);
 				show_debug_message("Recomputing threat...");
-				board.analysis.threatMap.compute(actor);
+				// Compute threat map assuming the moving actor is removed from the board
+				board.analysis.threatMap.compute(actor, actor_id);
 				state = MOVE_STATE_SELECT_DEST;
 				oCursor.jump_to(actor.gridX, actor.gridY);
 				oCursor.status = e__Cursor_Status.Active;
@@ -82,6 +83,7 @@ function ActionMoveRoot(_actor_id) : ActionBase("ActionMoveRoot") constructor {
 					//oIso.move_unit(actor.artId, origin.gridX, origin.gridY, 1000)
 				}
 				
+				/// @type { Struct.PlayerRuntime }
 				var unit = global.BattleRuntime.units.get(actor_id);
 				if (array_length(movePath) > 0) {
 					if (oIso.move_unit(unit.artId, gp_di, gp_dj, 5)) {
@@ -99,6 +101,7 @@ function ActionMoveRoot(_actor_id) : ActionBase("ActionMoveRoot") constructor {
 					board.place_unit(actor_id, unit.artId.grid_x, unit.artId.grid_y);
 					unit.gridX = unit.artId.grid_x;
 					unit.gridY = unit.artId.grid_y;
+					unit.gridH = board.cells[unit.gridX][unit.gridY].gridH;
 				}
 				break;
 				

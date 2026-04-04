@@ -327,9 +327,11 @@ function tile_create_unit (grid_x, grid_y) {
 function tile_create_player (UnitID, grid_x, grid_y) {
 	var inst = tile_create_unit(grid_x, grid_y);
 	with (inst) {
-		sprite_index = icon_Kasen;
-		if (UnitID != "Kasen") sprite_index = icon_Reimu;
+		sprite_index = global.ImageDB.get(string("icon_{0}", UnitID));
 		instance_type = e__InstanceType.Player;
+		
+		sprite_front = global.ImageDB.get(string("icon_{0}", UnitID));
+		sprite_back = global.ImageDB.get(string("icon_{0}2", UnitID));
 		
 		UNIT_ID = UnitID;
 	}
@@ -341,8 +343,11 @@ function tile_create_player (UnitID, grid_x, grid_y) {
 function tile_create_enemy (UnitID, grid_x, grid_y) {
 	var inst = tile_create_unit(grid_x, grid_y);
 	with (inst) {
-		sprite_index = icon_Kedama;
+		sprite_index = global.ImageDB.get(string("icon_{0}", UnitID));
 		instance_type = e__InstanceType.Enemy;
+		
+		sprite_front = global.ImageDB.get(string("icon_{0}", UnitID));
+		sprite_back = global.ImageDB.get(string("icon_{0}2", UnitID));
 		
 		weapons = [
 			{

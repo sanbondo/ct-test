@@ -17,6 +17,7 @@ function PhaseEnemyTurn(_actor_id) : PhaseBase("ENEMY_TURN") constructor {
         ];
 
         // push_action(ctrl, ctx, new ActionWait(40));
+        push_action(ctrl, ctx, new ActionEnemyAbility(actor_id));
         push_action(ctrl, ctx, new ActionEnemyMove(actor_id));
     };
 

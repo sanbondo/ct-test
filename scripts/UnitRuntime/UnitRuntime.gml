@@ -9,6 +9,7 @@ function UnitStats() constructor {
 	mov = 4;
 	
 	skills = [];
+	abilities = [];
 	
 	// helpers
 	get_keys = function() {
@@ -27,6 +28,8 @@ function UnitStats() constructor {
 		
 		// update skills
 		array_copy(skills, 0, _skills, 0, array_length(_skills));
+
+		// update abilities
 	}
 	
 	copy_from_stats = function(_unitStats) {
@@ -47,10 +50,15 @@ function UnitStats() constructor {
 		eva = _master.eva;
 		agi = _master.agi;
 		mov = _master.mov;
+		abilities = _master.abilities;
 	}
 	
 	build = function(_unitId, _level, _skills, _equipments) {
-		var master = global.UnitMasterDB.get(_unitId);
+		/// @type { Struct.UnitMasterDB }
+		var masterDB = global.UnitMasterDB;
+
+		/// @type { Struct.UnitData }
+		var master = masterDB.get(_unitId);
 		
 		copy_from_master(master);
 		update(_level, _skills, _equipments);
@@ -96,6 +104,15 @@ function UnitRuntimeBase(_team, _unitId) constructor {
 	
 	// Dirty state flag
 	isDirty = false;
+
+	// Action state
+	isActed = false;
+	isMoved = false;
+
+	reset = function() {
+		isActed = false;
+		isMoved = false;
+	}
 	
 	mark_dirty = function() {
 		isDirty = true;
@@ -269,7 +286,7 @@ function EnemyRuntime(_unitId) : UnitRuntimeBase("ENEMY", _unitId) constructor {
 		return { id: bestId, reason: bestReason };
 	};
 
-	make_attack_decision = function(_candidateInstanceId, _candidateX, _candidateY) {
+	make_attack_decision = function(_candidateInstanceId, _candidateX, _candidateY, _include_self=true) {
 		var board = global.BattleRuntime.board;
 
 		if (is_undefined(ai)) {
@@ -280,16 +297,21 @@ function EnemyRuntime(_unitId) : UnitRuntimeBase("ENEMY", _unitId) constructor {
 		var threatRuntime = board.analysis.threatMap.threatCache.get_by_actor_id(instanceId);
 		var candidateIds = array_unique(array_concat(threatRuntime.candidateInstanceIds, [_candidateInstanceId]));
 
+		if (!_include_self) {
+			var index = array_get_index(candidateIds, _candidateInstanceId);
+			array_delete(candidateIds, index, 1);
+		}
+
 		var best = _select_best_by_priority(candidateIds, _candidateX, _candidateY, _candidateInstanceId);
 		if (best.id == noone) {
-			return { attack: false, reason: "No candidates" };
+			return { attack: false, reason: "No candidates", candidateId: noone };
 		}
 
 		if (best.id == _candidateInstanceId) {
-			return { attack: true, reason: best.reason };
+			return { attack: true, reason: best.reason, candidateId: best.id };
 		}
 
-		return { attack: false, reason: "Better target exists" };
+		return { attack: false, reason: "Better target exists", candidateId: best.id };
 	};
 
 	_distance_point = function(_x1, _y1, _x2, _y2) {
@@ -317,6 +339,44 @@ function EnemyRuntime(_unitId) : UnitRuntimeBase("ENEMY", _unitId) constructor {
 			if (targetUnit != noone) {
 				targetX = targetUnit.gridX;
 				targetY = targetUnit.gridY;
+			}
+		} else {
+			// No preselected target: pick a logical focal point based on move AI.
+			var players = global.BattleRuntime.units.get_by_team("PLAYER", true);
+			if (array_length(players) == 0) {
+				// fallback to map center if no players
+				if (!is_undefined(board) && !is_undefined(board.width) && !is_undefined(board.height)) {
+					targetX = floor(board.width / 2);
+					targetY = floor(board.height / 2);
+				}
+			} else {
+				// choose the closest player as focal point for approach/escape behavior
+				var bestPlayer = players[0];
+				var bestDist = abs(bestPlayer.gridX - gridX) + abs(bestPlayer.gridY - gridY);
+				for (var i = 1; i < array_length(players); i++) {
+					var p = players[i];
+					var d = abs(p.gridX - gridX) + abs(p.gridY - gridY);
+					if (d < bestDist || (d == bestDist && p.instanceId < bestPlayer.instanceId)) {
+						bestPlayer = p;
+						bestDist = d;
+					}
+				}
+
+				if (ai.movePriority == AI_MOVE_APPROACH || ai.movePriority == AI_MOVE_ESCAPE) {
+					// use nearest player as the focal point
+					targetX = bestPlayer.gridX;
+					targetY = bestPlayer.gridY;
+				} else {
+					// fallback: use center of mass of players
+					var sumX = 0;
+					var sumY = 0;
+					for (var i2 = 0; i2 < array_length(players); i2++) {
+						sumX += players[i2].gridX;
+						sumY += players[i2].gridY;
+					}
+					targetX = floor(sumX / array_length(players));
+					targetY = floor(sumY / array_length(players));
+				}
 			}
 		}
 
@@ -460,5 +520,22 @@ function UnitRuntimeCache() : RuntimeCacheBase() constructor {
 		}
 		
 		return out;
+	}
+
+	/// @template Array<Struct.PlayerRuntime | Struct.EnemyRuntime> 
+	/// @param {string} _team
+	/// @param {boolean} as_list - If true, returns an array of runtimes
+	/// @return { Array<Struct.PlayerRuntime | Struct.EnemyRuntime> }
+	get_by_team = function(_team, as_list=false) {
+		var data = data_by_team[$ _team];
+		if (as_list) {
+			var out = [];
+			var keys = variable_struct_get_names(data);
+			for (var i=0; i<array_length(keys); i++) {
+				array_push(out, data[$ keys[i]]);
+			}
+			return out;
+		}
+		return data;
 	}
 }
